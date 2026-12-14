@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030d22">
+  <meta name="description" content="El Salto que crece. Leé el Anuario 2026 de Quinto Elemento, página por página.">
+  <title>El Salto que crece · Anuario 2026 · Quinto Elemento</title>
+  <link rel="icon" href="media/rayo.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="pages.js">
+  <link rel="modulepreload" href="paper.js">
+  <link rel="preload" href="media/salto.webp" as="image">
+  <link rel="preload" as="image" href="media/quinto.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="type/Inter-Intro.woff" as="font" type="font/woff" crossorigin>
+  <script>
+    // Mostrar la presentación desde el primer fotograma, incluso en enlaces a notas.
+    const introRoot = document.documentElement;
+    introRoot.classList.add('intro');
+    // Si falla la descarga del lector, no dejar la pantalla tapada.
+    setTimeout(() => {
+      if (!introRoot.hasAttribute('data-ready')) introRoot.classList.remove('intro');
+    }, 6500);
+  </script>
+  <script type="module" src="reader.js"></script>
+</head>
+<body>
+  <main id="reader" aria-label="El Salto que crece, Anuario 2026 de Quinto Elemento">
+    <section id="stage" aria-label="Lectura" aria-describedby="tips">
+      <div class="brand"><img alt="Quinto Elemento" src="media/quinto.webp" fetchpriority="high" draggable="false"></div>
+      <p class="intro-title">El Salto <span>que crece</span></p>
+      <p id="tips" class="sr">Deslizá para pasar de página o usá las flechas del teclado. Con dos toques o dos dedos ampliás la página. Arrastrá para leer en detalle.</p>
+      <div hidden class="wing left" id="before" aria-hidden="true">
+        <img class="out" alt="" draggable="false">
+        <img class="in" alt="" draggable="false">
+      </div>
+      <div hidden class="wing right" id="after" aria-hidden="true">
+        <img class="out" alt="" draggable="false">
+        <img class="in" alt="" draggable="false">
+      </div>
+      <figure id="book">
+        <div id="page">
+          <img id="art" src="media/pages/01.webp" alt="Portada de El Salto que crece. Salto, 270 años. Anuario 2026 de Quinto Elemento." draggable="false" fetchpriority="high">
+        </div>
+        <template id="film-template">
+          <video class="film" hidden aria-hidden="true" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+        </template>
+        <canvas id="curl" aria-hidden="true"></canvas>
+        <figcaption id="transcript" class="sr" hidden></figcaption>
+      </figure>
+      <button type="button" hidden class="turn prev" id="prev" aria-label="Página anterior" aria-keyshortcuts="ArrowLeft" title="Página anterior">
+        <svg viewBox="0 0 24 24"><path d="m15.5 4.5-7.5 7.5 7.5 7.5"/></svg>
+      </button>
+      <button type="button" hidden class="turn next" id="next" aria-label="Página siguiente" aria-keyshortcuts="ArrowRight" title="Página siguiente">
+        <svg viewBox="0 0 24 24"><path d="m8.5 4.5 7.5 7.5-7.5 7.5"/></svg>
+      </button>
+      <div id="notice" role="status" hidden></div>
+    </section>
+    <footer id="dock" aria-label="Controles de lectura">
+      <nav id="strip" aria-label="Miniaturas del anuario"><div id="thumbs"></div></nav>
+      <div class="actions">
+        <div class="zoom-group" role="group" aria-label="Ampliación">
+          <button type="button" aria-label="Alejar" id="minus" aria-keyshortcuts="-" title="Alejar" disabled>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+          </button>
+          <button type="button" id="amount" title="Ajustar página a la pantalla" aria-label="Ajustar página a la pantalla" aria-keyshortcuts="0">100%</button>
+          <button type="button" aria-label="Acercar" id="plus" aria-keyshortcuts="+" title="Acercar">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </div>
+        <button type="button" id="full" aria-label="Pantalla completa" title="Pantalla completa" aria-keyshortcuts="f" aria-pressed="false">
+          <svg class="off" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+          <svg class="on" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+  <noscript>Activá JavaScript para pasar las páginas del anuario.</noscript>
+</body>
+</html>
