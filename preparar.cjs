@@ -45,29 +45,9 @@ function prepararLocal() {
   console.log('Listo. Abrí Abrir_Anuario.html desde la carpeta del proyecto.');
 }
 
-function prepararVercel() {
-  // Solo se entrega a Vercel la carpeta generada "salida".
-  // En producción y si falta VERCEL_ENV, se genera únicamente este aviso.
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out);
-  if (process.env.VERCEL_ENV === 'preview') {
-    fs.cpSync(src, out, { recursive: true });
-    console.log('Preview · anuario completo en salida');
-    return;
-  }
-  fs.writeFileSync(path.join(out, 'index.html'), [
-    '<!doctype html><html lang="es-UY"><head><meta charset="utf-8">',
-    '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="robots" content="noindex,nofollow,noarchive">',
-    '<title>Edición privada</title>',
-    '<style>body{background:#03122a;color:#fff;display:grid;place-items:center;',
-    'min-height:100vh;margin:0;font:500 1.15rem/1.5 system-ui;text-align:center}',
-    'main{padding:2rem}main:before{content:"";display:block;width:2.7rem;',
-    'height:3px;margin:0 auto 1.3rem;background:#f9c718}</style>',
-    '</head><body><main>Esta edición es de acceso privado.</main></body></html>'
-  ].join('\n'));
-  console.log('Solo aviso de acceso privado. El anuario queda fuera de la salida.');
+if (process.argv.includes('--local')) {
+  prepararLocal();
+} else {
+  fs.cpSync(src, out, { recursive: true });
+  console.log('Anuario listo en salida/index.html');
 }
-
-if (process.argv.includes('--local')) prepararLocal();
-else prepararVercel();
