@@ -404,7 +404,8 @@ function focusAt(p){
     return focal(z,x,y,true);
   }
   if(!r || v<r.top || v>r.bottom) return focal(2.5,p.x,p.y,true);
-  const pitch=(1-2*r.margin+r.gap)/r.columns;
+  // Una columna de fotos puede ocupar el margen derecho de la lectura.
+  const pitch=(1-r.margin-(r.rightMargin??r.margin)+r.gap)/r.columns;
   const first=r.margin-r.gap*.5;
   const column=clamp(Math.floor((u-first)/pitch),0,r.columns-1);
   const x=(first+(column+.5)*pitch-.5)*geom.w;

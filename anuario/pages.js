@@ -190,6 +190,33 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'mgap-salto', title: 'MGAP Salto · La Central Hortícola fue la referencia en el 2026', original: 'svg',
+    alt: 'Nota del MGAP de Salto. Reunión por la emergencia granjera y primeros egresados del anexo UTU Valentín.',
+    transcript: 'media/pages/mgap-salto.json',
+    reading: {
+      columns:2, top:212.500/sheetHeight, bottom:927.906/sheetHeight,
+      margin:23/sheetWidth, gap:21/sheetWidth,
+      photos:[
+        photo(23.0,515.5,306.65748,172.49483),
+        photo(350.65748,515.5,306.65748,173.11651)
+      ]
+    }
+  },
+  {
+    file: 'vamos-salto', title: 'Vamos Uruguay y Vamos Salto · Estimados salteños', original: 'svg',
+    alt: 'Saludo de Vamos Uruguay y Vamos Salto. A la derecha, un grupo al aire libre con banderas y dos encuentros en salones.',
+    transcript: 'media/pages/vamos-salto.json',
+    reading: {
+      columns:1, top:0.000/sheetHeight, bottom:949.606/sheetHeight,
+      margin:21.5/sheetWidth, rightMargin:439.99169/sheetWidth, gap:21/sheetWidth,
+      photos:[
+        photo(261.82327,0.0,418.49169,313.86877),
+        photo(261.82327,317.86877,418.49169,313.86877),
+        photo(261.82327,635.73753,418.49169,313.86877)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
