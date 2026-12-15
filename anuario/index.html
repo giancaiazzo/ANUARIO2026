@@ -29,7 +29,7 @@
     <section id="stage" aria-label="Lectura" aria-describedby="tips">
       <div class="brand"><img alt="Quinto Elemento" src="media/quinto.webp" fetchpriority="high" draggable="false"></div>
       <p class="intro-title">El Salto <span>que crece</span></p>
-      <p id="tips" class="sr">Deslizá para pasar de página o usá las flechas del teclado. Con dos toques o dos dedos ampliás la página. Arrastrá para leer en detalle.</p>
+      <p id="tips" class="sr">Deslizá para pasar de página o usá las flechas del teclado. Con dos toques o dos dedos ampliás la página. Arrastrá para leer en detalle. Tocá una foto para verla entera o usá la tecla G para abrir la galería.</p>
       <div hidden class="wing left" id="before" aria-hidden="true">
         <img class="out" alt="" draggable="false">
         <img class="in" alt="" draggable="false">
@@ -74,6 +74,18 @@
         </button>
       </div>
     </footer>
+    <dialog id="gallery" aria-label="Fotos de la nota" aria-describedby="photoTips">
+      <p id="photoTips" class="sr">Usá las flechas o deslizá para ver las demás fotos de esta nota. Esc para volver al anuario.</p>
+      <div id="photoArea">
+        <img id="originalPhoto" alt="" draggable="false">
+      </div>
+      <button type="button" id="closePhoto" aria-label="Cerrar foto" title="Cerrar (Esc)" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <div id="photoNav">
+        <button type="button" id="prevPhoto" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <span id="photoPosition" aria-live="polite"></span>
+        <button type="button" id="nextPhoto" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
+    </dialog>
   </main>
   <noscript>Activá JavaScript para pasar las páginas del anuario.</noscript>
 </body>

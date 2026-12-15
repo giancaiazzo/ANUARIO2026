@@ -55,7 +55,7 @@ function prepareFilm(item){
   }
 }
 function syncFilm(){
-  const next=!document.hidden && !document.documentElement.classList.contains('intro') ?
+  const next=!document.hidden && !$("gallery").open && !document.documentElement.classList.contains('intro') ?
     sheet.film?.video : null;
   if(film && film!==next){
     film.pause();
@@ -129,7 +129,7 @@ function setPage(i){
   transcriptFor(item,token);
   const next=prepare(i);
   function show(img){
-    if(token!==viewToken)return;
+    if(token!==viewToken || (zoom.z>1 && item.sharp && art===item.sharp))return;
     img.id='art';img.draggable=false;img.alt=item.alt;
     if(img!==art) {
       art.removeAttribute('id');
@@ -356,6 +356,7 @@ function settle(commit=true){
   turnFrame=requestAnimationFrame(tick);
 }
 function navigate(i,dir){
+  if(gallery.open)gallery.close();
   clearTimeout(tapTimer);lastTap=null;
   if(pointers.size)return;
   if(turn){
@@ -386,6 +387,58 @@ function pinchData(){
   const [a,b]=pointers.values();
   return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
 }
+// Las fotos no se descargan hasta abrirlas. Cada galería se limita a la nota actual.
+const gallery=$('gallery'), photoArea=$('photoArea'), originalPhoto=$('originalPhoto');
+let photos=[], photoIndex=0, gesture=null, ignoreClick=false;
+function showPhoto(i) {
+  photoIndex=(i+photos.length)%photos.length;
+  const item=photos[photoIndex];
+  originalPhoto.alt=item.alt || sheet.title+' · Foto '+(photoIndex+1);
+  originalPhoto.style.maxWidth=Math.round(item.iw*1.45)+'px';
+  originalPhoto.style.maxHeight=Math.round(item.ih*1.45)+'px';
+  originalPhoto.style.filter=item.light ?
+    'brightness('+Math.pow(.36,item.light-1)+') contrast('+item.contrast+')' : 'none';
+  originalPhoto.src=item.src;
+  $('photoNav').hidden=photos.length<2;
+  $('photoPosition').textContent=(photoIndex+1)+' / '+photos.length;
+}
+function openPhoto(target) {
+  if(!target?.src || turn || typeof gallery.showModal!=='function')return false;
+  photos=(sheet.reading?.photos||[]).filter(pic=>pic.src);
+  const n=photos.indexOf(target);
+  if(n<0)return false;
+  clearTimeout(tapTimer);
+  lastTap=gesture=null;
+  ignoreClick=false;
+  showPhoto(n);
+  gallery.showModal();
+  if(film)film.pause();
+  return true;
+}
+originalPhoto.addEventListener('error',()=>{
+  if(gallery.open){gallery.close();tell('No se pudo abrir la imagen.');}
+});
+gallery.addEventListener('close',()=>{
+  originalPhoto.removeAttribute('src');
+  photos=[];gesture=null;syncFilm();
+});
+$('closePhoto').onclick=()=>gallery.close();
+$('prevPhoto').onclick=()=>showPhoto(photoIndex-1);
+$('nextPhoto').onclick=()=>showPhoto(photoIndex+1);
+photoArea.addEventListener('pointerdown',e=>{
+  ignoreClick=!e.isPrimary;
+  gesture=e.isPrimary?{x:e.clientX,y:e.clientY}:null;
+});
+photoArea.addEventListener('pointercancel',()=>{gesture=null;ignoreClick=true;});
+photoArea.addEventListener('pointerup',e=>{
+  if(!gesture)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+  gesture=null;
+  ignoreClick=Math.hypot(dx,dy)>10;
+  if(Math.abs(dx)>42 && Math.abs(dx)>1.4*Math.abs(dy) && photos.length>1)showPhoto(photoIndex-Math.sign(dx));
+});
+photoArea.addEventListener('click',()=>{if(!ignoreClick)gallery.close();});
+
 function pictureAt(p){
   const u=p.x/geom.w+.5, v=(p.y-geom.drop)/geom.h+.5;
   return pages[index].reading?.photos?.find(({x,y,w,h})=>u>=x && u<=x+w && v>=y && v<=y+h);
@@ -414,6 +467,7 @@ function focusAt(p){
   focal(z,x,p.y,true);
 }
 function tap(p,type){
+  if(zoom.z===1 && openPhoto(pictureAt(p)))return;
   const time=performance.now();
   if(zoom.z===1&&Math.abs(p.x)>geom.w/2){
     if(Math.abs(p.y-geom.drop)<geom.sh*.53)advance(Math.sign(p.x));
@@ -546,6 +600,16 @@ $('full').onclick=fullscreen;
 for(const n of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,refreshFull);
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(gallery.open){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowLeft'?-1:1));
+    } else if(e.key==='Escape'){e.preventDefault();gallery.close();}
+    return;
+  }
+  if(e.key==='g'||e.key==='G'){
+    if(openPhoto(sheet.reading?.photos?.find(pic=>pic.src)))e.preventDefault();
+    return;
+  }
   switch(e.key){
     case 'ArrowLeft':case 'PageUp':advance(-1);break;
     case 'ArrowRight':case 'PageDown':advance(1);break;
@@ -570,13 +634,13 @@ function layout(force=false){
   if(turn)finish(turn.commit??turn.p>.5);
   stopZoom();drag=pinch=null;pointers.clear();
   const narrow=W<741;
-  const margin=Math.min(H*.049,W*.055,56);
+  const margin=Math.min(H*.038,W*.045,46);
   const fit=(H-margin*2)*24/33.5;
   // Dejamos margen para las dos páginas laterales cuando caben enteras.
-  const limit=W>=940?Math.max(.354*W,.82*H*24/33.5):W*(narrow ? .853:.82);
-  const markHeight=Math.round(clamp(Math.min(W*.14,H*.088),24,62));
-  const markSpace=markHeight+2*clamp(H*.018,6,17);
-  const baseGap=clamp(H*.026,6,26);
+  const limit=W>=940?Math.max(.364*W,.865*H*24/33.5):W*(narrow ? .923:.86);
+  const markHeight=Math.round(clamp(Math.min(W*.14,H*.074),24,56));
+  const markSpace=markHeight+2*clamp(H*.014,5,14);
+  const baseGap=clamp(H*.02,5,22);
   const width=Math.max(1,Math.min(fit,limit,(H-markSpace-baseGap)*24/33.5));
   const w=Math.round(width),h=Math.round(w*33.5/24);
   const gap=Math.round(narrow?clamp(W*.027,9,20):clamp(w*.085,21,58));
