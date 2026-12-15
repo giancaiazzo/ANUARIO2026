@@ -177,6 +177,19 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'marcelo-alario', title: 'Cr. Marcelo Alario · Miradas', original: 'svg',
+    alt: 'Marcelo Alario al micrófono en dos momentos de Miradas. Arriba, en el estudio con fondo rojo. Abajo, conversando con un invitado frente a sus apuntes.',
+    transcript: 'media/pages/marcelo-alario.json',
+    reading: {
+      columns:3, top:274.5/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:13.5/sheetWidth,
+      photos:[
+        photo(497.45184,0,182.86313,261),
+        photo(18.75,657.16076,205.27165,273.69554)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
