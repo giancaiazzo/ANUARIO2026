@@ -262,6 +262,67 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'opp-salto', title: 'Mijail Pastorino · OPP - Salto: obras, empleo e inversión impulsan el desarrollo departamental.', original: 'svg',
+    alt: 'Mijail Pastorino habla con un micrófono y aparece en otra foto al aire libre. Nota sobre la OPP, las obras y el empleo en Salto.',
+    transcript: 'media/pages/opp-salto.json',
+    reading: {
+      columns:2, top:289.45/sheetHeight, bottom:928.6063/sheetHeight,
+      margin:21/sheetWidth, gap:21.5/sheetWidth,
+      photos:[
+        photo(405.70592,0,274.60904,273),
+        photo(350.90748,697.30069,308.40748,231.30561)
+      ]
+    }
+  },
+  {
+    file: 'hospital-y-rap-salto', title: 'Mijail Pastorino · Hospital Regional de Salto y RAP Salto', original: 'svg',
+    alt: 'Hospital Regional y RAP Salto. La Dra. Gabriela González y la inauguración del área de fisioterapia. El Dr. Roberto Varela en conferencia de prensa y el equipo de salud en la policlínica de Laureles.',
+    transcript: 'media/pages/hospital-y-rap-salto.json',
+    reading: {
+      columns:2, top:299.69483/sheetHeight, bottom:932.0063/sheetHeight,
+      margin:21/sheetWidth, gap:21.5/sheetWidth,
+      photos:[
+        photo(0,84,338.65748,190.49483),
+        photo(341.65748,84,338.65748,190.49483),
+        photo(311.21706,561.9,206.47619,135.5),
+        photo(520.09325,561.9,160.22171,135.5)
+      ]
+    }
+  },
+  {
+    file: 'mides-salto', title: 'MIDES Salto – hitos de gestión 2026', original: 'svg',
+    alt: 'MIDES Salto. Hitos de gestión 2026, con el director departamental en una reunión. Doce acciones de gestión y los seis ejes del año.',
+    transcript: 'media/pages/mides-salto.json',
+    reading: {
+      columns:3, top:265.15/sheetHeight, bottom:787.6063/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(377.33143,0,302.98353,251.5)
+      ]
+    }
+  },
+  {
+    file: 'saludo-fin-de-ano', title: 'Saludo de fin de año · Lista 404',
+    alt: '¡Felices Fiestas! Saludo de la Lista 404 con su logotipo y un montaje de fotografías.',
+    transcript: 'media/pages/saludo-fin-de-ano.json',
+    zoomSrc: 'media/pages/saludo-fin-de-ano-hq.webp'
+  },
+  {
+    file: 'bioestetica', title: 'Natalia Silva, 16 años de BIOESTÉTICA y un gracias a las salteñas que la siguen eligiendo', original: 'svg',
+    alt: 'Natalia Silva celebra 16 años de Bioestética en Salto. Retrato de Natalia, logo de la clínica e imágenes de un tratamiento corporal y de plasma rico en plaquetas.',
+    transcript: 'media/pages/bioestetica.json',
+    reading: {
+      columns:2, top:327.2/sheetHeight, bottom:761.55085/sheetHeight,
+      margin:21/sheetWidth, gap:21.5/sheetWidth,
+      photos:[
+        photo(448.11882,0,232.19614,311.6),
+        photo(0,777.25085,172.35545,172.35545),
+        photo(175.35545,777.25085,329.60405,172.35545),
+        photo(507.95951,777.25085,172.35545,172.35545)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
