@@ -250,6 +250,18 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'varela-minutti', title: 'Varela Minutti · «La vida real está afuera del microclima político».', original: 'svg',
+    alt: 'Varela Minutti, de camisa azul, sentado en una sala de sesiones. Columna «La vida real está afuera del microclima político».',
+    transcript: 'media/pages/varela-minutti.json',
+    reading: {
+      columns:3, top:273.6/sheetHeight, bottom:930.8563/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(350.04134,0,330.27362,258)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
