@@ -390,6 +390,43 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'todo-en-vivo', title: 'Todo en Vivo · ¡El verano entero en Todo en Vivo!', original: 'svg',
+    alt: 'Anuncio de Todo en Vivo con el atardecer, un estadio y serpentinas. Programación de fútbol, música y carnaval en enero y febrero. todoenvivo.com.uy.',
+    transcript: 'media/pages/todo-en-vivo.json'
+  },
+  {
+    file: 'carnaval-2027', title: 'Fechas del Carnaval 2027 de Salto', original: 'svg',
+    alt: 'Calendario del Carnaval de Salto 2027. Elección de la reina, desfiles de escuelas de samba, concurso de murgas y llamadas al puerto.',
+    transcript: 'media/pages/carnaval-2027.json'
+  },
+  {
+    file: 'marcia-sagradini', title: 'Psicóloga Marcia Sagradini · Hiperconectividad y vínculos humanos', original: 'svg',
+    alt: 'La psicóloga Marcia Sagradini reflexiona sobre la comunicación digital, la soledad y el tiempo que dedicamos a escuchar a los demás. Retrato de la autora.',
+    transcript: 'media/pages/marcia-sagradini.json',
+    reading: {
+      columns:2, top:342.5/sheetHeight, bottom:928.6063/sheetHeight,
+      margin:21/sheetWidth, gap:21.5/sheetWidth,
+      photos:[
+        photo(401.38616,0,278.9288,325)
+      ]
+    }
+  },
+  {
+    file: 'agustina-escanellas', title: 'Agustina Escanellas · Hacia nuevos desafíos', original: 'svg',
+    alt: 'Agustina Escanellas presenta el balance de su agrupación y saluda a las familias para 2027. Fotos en sala y en un encuentro, retrato y logo de la Lista 25.',
+    transcript: 'media/pages/agustina-escanellas.json',
+    reading: {
+      columns:2, top:247.5/sheetHeight, bottom:704.1063/sheetHeight,
+      margin:21/sheetWidth, gap:21.5/sheetWidth,
+      photos:[
+        photo(331.44278,0,348.87218,232),
+        photo(0,719.6063,153.68664,230),
+        photo(255.36022,733.6063,150.78116,151),
+        photo(507.81496,719.6063,172.5,230)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
