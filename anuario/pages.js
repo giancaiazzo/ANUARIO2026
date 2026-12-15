@@ -116,6 +116,26 @@ export const pages = [
       photos:[photo(480.315,0,200,204),photo(345.6575,575.3056,152.4537,85.0905)]
     }
   },
+  {
+    file: 'blardoni', title: 'Blardoni Constructora · Cada obra cuenta una historia de trabajo en equipo',
+    alt: 'Anuncio de Blardoni Constructora con imágenes del Club Remeros Salto, el estacionamiento de Salto Shopping y el Liceo N.º 8.',
+    transcript: 'media/pages/blardoni.json',
+    zoomSrc: 'media/pages/blardoni-hq.webp'
+  },
+  {
+    file: 'ignacio-cujo', title: 'Ignacio Cujó · Cujó Construcciones', original: 'svg',
+    alt: 'Ignacio Cujó, una excavadora junto a un camión en una calle arbolada y una vista aérea de una obra junto al mar.',
+    transcript: 'media/pages/ignacio-cujo.json',
+    reading: {
+      columns:4, top:201/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[
+        photo(492.315,0,188,188),
+        photo(18.75,201,315.9075,210.605),
+        photo(509.1112,739.4294,152.4537,191.4269)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
