@@ -161,6 +161,22 @@ export const pages = [
       photos:[photo(498.81496,0,181.5,242),animalPolitico]
     }
   },
+  {
+    file: 'pablo-bonet', title: 'Pablo Bonet · Cultura', original: 'svg',
+    alt: 'Pablo Bonet frente al micrófono. Una actuación al aire libre, una orquesta, el público visto desde el escenario del teatro y cuatro personas con una acuarela de Salto.',
+    transcript: 'media/pages/pablo-bonet.json',
+    reading: {
+      columns:4, top:196/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[
+        photo(458.29845,0,222.01651,183),
+        photo(18.75,196,315.90748,209.09126),
+        photo(18.75,753.15834,315.90748,177.69796),
+        photo(345.65748,781.73829,315.90748,149.11801),
+        photo(509.11122,579.75887,152.45374,192.97942)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
