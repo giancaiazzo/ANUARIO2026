@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#030d22">
   <meta name="description" content="El Salto que crece. Leé el Anuario 2026 de Quinto Elemento, página por página.">
   <title>El Salto que crece · Anuario 2026 · Quinto Elemento</title>
@@ -45,6 +46,8 @@
         <template id="film-template">
           <video class="film" hidden aria-hidden="true" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
         </template>
+        <div id="remoteBox" hidden><div id="filmStage"></div></div>
+        <a id="sourceLink" hidden target="_blank" rel="noopener"></a>
         <canvas id="curl" aria-hidden="true"></canvas>
         <figcaption id="transcript" class="sr" hidden></figcaption>
       </figure>

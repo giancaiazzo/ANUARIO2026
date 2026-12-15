@@ -291,3 +291,13 @@ img{display:block;-webkit-user-drag:none}
   .turn{width:30px}
   .turn svg{width:19px}
 }
+
+/* El recuadro y el aviso ocupan zonas distintas de la lámina impresa. */
+#remoteBox,#sourceLink{position:absolute;display:block;overflow:hidden}
+#remoteBox{opacity:0;pointer-events:none;z-index:1}
+#remoteBox.playing{opacity:1;pointer-events:auto}
+#filmStage{transform-origin:0 0;width:640px;height:360px}
+#filmStage iframe{border:0;width:640px;height:360px;display:block}
+#sourceLink{cursor:pointer;z-index:2}
+#sourceLink:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#stage.turning #remoteBox,#stage.turning #sourceLink{visibility:hidden}
