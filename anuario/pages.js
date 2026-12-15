@@ -4,6 +4,7 @@ const photo=(x,y,w,h)=>({
   x:x/sheetWidth, y:y/sheetHeight, w:w/sheetWidth, h:h/sheetHeight
 });
 const obras=photo(18.75,720.2513,315.9075,210.605);
+const animalPolitico=photo(18.75,565.92892,205.27165,364.92738);
 
 // La primera entrada es la página de apertura. Las vistas previas se usan
 // para las hojas de los costados, el movimiento del papel y la tira inferior.
@@ -147,6 +148,17 @@ export const pages = [
         photo(513.815,0,166.5,222),
         photo(345.6575,693.9257,315.9075,236.9306)
       ]
+    }
+  },
+  {
+    file: 'jorge-rodriguez', title: 'Jorge Rodríguez · ¿Qué sociedad estamos construyendo?', original: 'svg',
+    alt: 'Jorge Rodríguez en el estudio de Animal Político. Debajo del primer bloque de la columna se reproduce una promoción del programa sin sonido.',
+    transcript: 'media/pages/jorge-rodriguez.json',
+    film: {src:'media/animal-politico.mp4', prewarm:true, area:animalPolitico},
+    reading: {
+      columns:3, top:255.5/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:13.5/sheetWidth,
+      photos:[photo(498.81496,0,181.5,242),animalPolitico]
     }
   },
   // Las próximas notas se agregan antes de la contraportada.
