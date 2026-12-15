@@ -362,6 +362,34 @@ export const pages = [
     alt: 'El equipo de Venturini frente a la planta y los camiones. ¡Gracias por este 2026 lleno de trabajo y buenos momentos!',
     transcript: 'media/pages/venturini.json'
   },
+  {
+    file: 'deporte-salteno-en-el-mundo', title: 'Nico C · Un año inolvidable para el deporte salteño, con figuras que brillaron en el mundo', original: 'svg',
+    alt: 'Nico C. Un año inolvidable para el deporte salteño, con figuras que brillaron en el mundo. Emilia Milich en el podio del Sudamericano de canotaje en Chile. Luciano Pereira en su combate de la Professional Fighters League.',
+    transcript: 'media/pages/deporte-salteno-en-el-mundo.json',
+    reading: {
+      columns:3, top:289/sheetHeight, bottom:930.8563/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(473.16555,0,207.14941,259),
+        photo(237.77165,549.38133,204.77165,136.51444)
+      ]
+    }
+  },
+  {
+    file: 'deporte-salteno-titulos-y-revelaciones', title: 'Nico C · Salto volvió a dejar su huella con títulos, revelaciones y grandes conquistas colectivas', original: 'svg',
+    alt: 'Nico C. Salto volvió a dejar su huella con títulos, revelaciones y grandes conquistas colectivas. Cuerpo técnico de la selección salteña Sub-18, tricampeona del Interior. Bautista Fassana en su moto tras la conquista del campeonato. Mario Furtado con el cinturón de campeón uruguayo de boxeo. Mateo Fontes en competencia en el Campeonato Nacional de Karting.',
+    transcript: 'media/pages/deporte-salteno-titulos-y-revelaciones.json',
+    reading: {
+      columns:3, top:321.89202/sheetHeight, bottom:930.8563/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(0,138.5,204.85602,153.64202),
+        photo(207.85602,138.5,115.27719,153.64202),
+        photo(326.13321,138.5,153.64202,153.64202),
+        photo(482.77522,138.5,197.53974,153.64202)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
