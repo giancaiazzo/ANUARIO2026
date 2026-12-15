@@ -323,6 +323,45 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'pablo-constenla', title: 'Pablo Constenla · Otro año de trabajo y compromiso',
+    alt: 'Diputado Pablo Constenla. Balance de 2026. Fotografías de su actividad parlamentaria y en Salto.',
+    transcript: 'media/pages/pablo-constenla.json',
+    zoomSrc: 'media/pages/pablo-constenla-hq.webp'
+  },
+  {
+    file: 'sergio-bruzzone', title: 'Dr. Sergio Bruzzone · Salud e Higiene', original: 'svg',
+    alt: 'Dr. Sergio Bruzzone, encargado de Salud e Higiene del Gobierno Departamental. Retrato, fachada de la clínica y colocación de un cartel de DEA.',
+    transcript: 'media/pages/sergio-bruzzone.json',
+    reading: {
+      columns:3, top:183.5/sheetHeight, bottom:930.8563/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(426.84357,0,253.47139,171),
+        photo(18.75,816.86675,204.77165,113.98955),
+        photo(456.79331,438.34183,204.77165,204.77165)
+      ]
+    }
+  },
+  {
+    file: 'marcelo-malaquina', title: 'Marcelo Malaquina · La ley de descentralización', original: 'svg',
+    alt: 'Marcelo Malaquina, coordinador de Municipios por la CORE. Fotografías en un estudio de radio, en un encuentro y en una actividad al aire libre.',
+    transcript: 'media/pages/marcelo-malaquina.json',
+    reading: {
+      columns:3, top:268.68099/sheetHeight, bottom:930.8563/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(0,108.5,196.50799,147.38099),
+        photo(199.50799,108.5,214.37235,147.38099),
+        photo(416.88034,108.5,263.43462,147.38099)
+      ]
+    }
+  },
+  {
+    file: 'venturini', title: 'Venturini · Un nuevo año que compartimos en familia', original: 'svg',
+    alt: 'El equipo de Venturini frente a la planta y los camiones. ¡Gracias por este 2026 lleno de trabajo y buenos momentos!',
+    transcript: 'media/pages/venturini.json'
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
