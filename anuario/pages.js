@@ -106,6 +106,16 @@ export const pages = [
       photos:[photo(392.315,0,288,216)]
     }
   },
+  {
+    file: 'marcelo-garcia-da-rosa', title: 'Dr. Marcelo García Da Rosa · Gimnasio Bernasconi', original: 'svg',
+    alt: 'Marcelo García Da Rosa en el estudio de radio y una vista del proyecto del nuevo Gimnasio Bernasconi.',
+    transcript: 'media/pages/marcelo-garcia-da-rosa.json',
+    reading: {
+      columns:4, top:217/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(480.315,0,200,204),photo(345.6575,575.3056,152.4537,85.0905)]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
