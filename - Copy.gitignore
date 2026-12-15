@@ -1,0 +1,9 @@
+/salida/
+.vercel/
+.env
+.env.*
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini

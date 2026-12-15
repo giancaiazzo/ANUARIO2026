@@ -136,6 +136,19 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'lucia-molinari', title: 'Esc. Lucía Molinari · Área de Juventud', original: 'svg',
+    alt: 'Lucía Molinari frente al micrófono y cuatro mujeres en la premiación de las pruebas de rienda, con trofeos y sobres.',
+    transcript: 'media/pages/lucia-molinari.json',
+    reading: {
+      columns:4, top:234/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[
+        photo(513.815,0,166.5,222),
+        photo(345.6575,693.9257,315.9075,236.9306)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',

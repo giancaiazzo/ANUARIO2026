@@ -1,0 +1,147 @@
+// Posiciones del original de 24 × 33,5 cm, relativas al tamaño de la hoja.
+const sheetWidth=680.315, sheetHeight=949.606;
+const photo=(x,y,w,h)=>({
+  x:x/sheetWidth, y:y/sheetHeight, w:w/sheetWidth, h:h/sheetHeight
+});
+const obras=photo(18.75,720.2513,315.9075,210.605);
+
+// La primera entrada es la página de apertura. Las vistas previas se usan
+// para las hojas de los costados, el movimiento del papel y la tira inferior.
+export const pages = [
+  {
+    file: '01', title: 'Portada', zoomSrc: 'media/pages/01-hq.webp',
+    alt: 'El Salto que crece. Anuario 2026 de Quinto Elemento. Salto, 270 años. Vista aérea de la ciudad al anochecer.'
+  },
+  {
+    file: 'walter-texeira', title: 'Entrevista a Walter Texeira Nuñez', original: 'svg',
+    alt: 'Walter Texeira Nuñez, secretario general. Retrato al aire libre, charla de Bomberos y Albisu en su despacho.',
+    transcript: 'media/pages/walter-texeira.json',
+    reading: {
+      columns:4, top:144/sheetHeight, bottom:933.606/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[
+        photo(455.815,0,224.5,132.2),
+        photo(18.75,144,315.9075,148),
+        photo(345.6575,785.606,315.9075,148)
+      ]
+    }
+  },
+  {
+    file: 'carlos-albisu', title: 'Entrevista a Carlos Albisu', original: 'svg',
+    alt: 'Carlos Albisu, intendente de Salto, firma un documento en su despacho. Al pie, cuadrillas y maquinaria trabajan en las calles de Salto.',
+    transcript: 'media/pages/carlos-albisu.json',
+    film: {src:'media/obras-salto.mp4',area:obras},
+    reading: {
+      columns:4, top:153/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(455.315,0,225,141),obras]
+    }
+  },
+  {
+    file: 'bisio-hnos', title: 'Bisio Hnos. S.A.',
+    alt: 'Bisio Hnos. Maquinaria vial en blanco y negro con los chalecos de los trabajadores en color.',
+    transcript: 'media/pages/bisio-hnos.json',
+    film: {
+      src:'media/bisio-obras.mp4', prewarm:true, area:{x:0,y:0,w:1,h:1},
+      overlay:'media/pages/bisio-capa.svg'
+    }
+  },
+  {
+    file: 'saul-severo', title: 'Saúl Severo · Comunidad Empezar de Nuevo', original: 'svg',
+    alt: 'Entrada de la comunidad terapéutica Empezar de Nuevo, corrales de la chacra y jardín arbolado.',
+    transcript: 'media/pages/saul-severo.json',
+    reading: {
+      columns:4, top:180/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[
+        photo(440.315,0,240,168),
+        photo(18.75,180,315.9075,201),
+        photo(345.6575,729.856,315.9075,201)
+      ]
+    }
+  },
+  {
+    file: 'turismo-salto', title: 'Alicia Olivera · Salto tiene mucho que contar: ¿estamos preparados para mostrarlo?', original: 'svg',
+    alt: 'Alicia Olivera, guía turística, junto al título de su columna sobre el turismo en Salto y la región.',
+    transcript: 'media/pages/turismo-salto.json',
+    reading: {
+      columns:4, top:220/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(463.315,0,217,207)]
+    }
+  },
+  {
+    file: 'martin-de-abreu', title: 'Martín De Abreu · Central Hortícola del Norte', original: 'svg',
+    alt: 'Martín De Abreu frente a los galpones y fachada de la Central Hortícola del Norte con las letras CHN.',
+    transcript: 'media/pages/martin-de-abreu.json',
+    reading: {
+      columns:4, top:210/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(436.315,0,244,197),photo(18.75,210,315.9075,169)]
+    }
+  },
+  {
+    file: 'junta-de-salto', title: 'Junta Departamental de Salto · Saludo de fin de año',
+    alt: 'Saludo de la Junta Departamental de Salto para las fiestas y el año 2027, sobre un mosaico azul de fotografías de la Junta.',
+    transcript: 'media/pages/junta-de-salto.json',
+    zoomSrc: 'media/pages/junta-de-salto-hq.webp'
+  },
+  {
+    file: 'maria-eugenia-almiron', title: 'María Eugenia Almirón · Vivienda y hábitat', original: 'svg',
+    alt: 'María Eugenia Almirón señala un plano de Salto. En la segunda foto, el equipo revisa mapas y documentos en la oficina.',
+    transcript: 'media/pages/maria-eugenia-almiron.json',
+    reading: {
+      columns:4, top:202/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(456.315,0,224,189),photo(18.75,202,315.9075,217)]
+    }
+  },
+  {
+    file: 'gustavo-fernandez', title: 'Lic. Gustavo Fernández · Comercio exterior', original: 'svg',
+    alt: 'Gustavo Fernández frente al micrófono en el estudio de radio. Entrevista sobre el comercio exterior y la economía uruguaya.',
+    transcript: 'media/pages/gustavo-fernandez.json',
+    reading: {
+      columns:4, top:229/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(392.315,0,288,216)]
+    }
+  },
+  {
+    file: 'marcelo-garcia-da-rosa', title: 'Dr. Marcelo García Da Rosa · Gimnasio Bernasconi', original: 'svg',
+    alt: 'Marcelo García Da Rosa en el estudio de radio y una vista del proyecto del nuevo Gimnasio Bernasconi.',
+    transcript: 'media/pages/marcelo-garcia-da-rosa.json',
+    reading: {
+      columns:4, top:217/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(480.315,0,200,204),photo(345.6575,575.3056,152.4537,85.0905)]
+    }
+  },
+  {
+    file: 'blardoni', title: 'Blardoni Constructora · Cada obra cuenta una historia de trabajo en equipo',
+    alt: 'Anuncio de Blardoni Constructora con imágenes del Club Remeros Salto, el estacionamiento de Salto Shopping y el Liceo N.º 8.',
+    transcript: 'media/pages/blardoni.json',
+    zoomSrc: 'media/pages/blardoni-hq.webp'
+  },
+  {
+    file: 'ignacio-cujo', title: 'Ignacio Cujó · Cujó Construcciones', original: 'svg',
+    alt: 'Ignacio Cujó, una excavadora junto a un camión en una calle arbolada y una vista aérea de una obra junto al mar.',
+    transcript: 'media/pages/ignacio-cujo.json',
+    reading: {
+      columns:4, top:201/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[
+        photo(492.315,0,188,188),
+        photo(18.75,201,315.9075,210.605),
+        photo(509.1112,739.4294,152.4537,191.4269)
+      ]
+    }
+  },
+  // Las próximas notas se agregan antes de la contraportada.
+  {
+    file: 'contraportada', title: 'Contraportada', original: 'jpg',
+    alt: 'Contraportada de Cujó. Dos trabajadores de la construcción en una obra. cujo.com.uy.'
+  }
+].map(({file,original='webp',...page}) => ({
+  ...page, slug:file, src:'media/pages/'+file+'.'+original,
+  preview:'media/pages/'+file+'.webp', small:'media/small/'+file+'.webp'
+}));
