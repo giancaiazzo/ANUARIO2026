@@ -217,6 +217,39 @@ export const pages = [
       ]
     }
   },
+  {
+    file: 'gestion-carlos-albisu', title: 'La gestión del Intendente Carlos Albisu: aprobación, gabinete y expectativas', original: 'svg',
+    alt: 'Estudio de opinión en Salto con tres gráficas ampliables sobre la gestión de Carlos Albisu, su equipo de gobierno y las expectativas para el resto del período.',
+    transcript: 'media/pages/gestion-carlos-albisu.json',
+    reading: {
+      columns:3, top:191/sheetHeight, bottom:858/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(15.4,470.8,211.47165,118.03069),
+        photo(234.42165,470.8,211.47165,118.03069),
+        photo(453.44331,470.8,211.47165,118.03069)
+      ]
+    }
+  },
+  {
+    file: 'lista-2030', title: 'Un Salto a la Esperanza 2030 · Balance anual de actividades – Año 2026', original: 'svg',
+    alt: 'Balance anual de la Lista 2030. Ocho fotos del Día de la Familia, el Día Internacional de la Mujer, los plenarios de jóvenes, Octubre Rosa y el encuentro con Martín Lema.',
+    transcript: 'media/pages/lista-2030.json',
+    reading: {
+      columns:3, top:364.62704/sheetHeight, bottom:761.73141/sheetHeight,
+      margin:18.75/sheetWidth, gap:14.25/sheetWidth,
+      photos:[
+        photo(360.31496,0,320,164.21875),
+        photo(0,186.71875,201.18678,144.30829),
+        photo(204.18678,186.71875,229.36417,144.30829),
+        photo(436.55095,186.71875,243.76401,144.30829),
+        photo(0,794.63141,206.63319,154.97489),
+        photo(209.63319,794.63141,116.23117,154.97489),
+        photo(328.86436,794.63141,232.21943,154.97489),
+        photo(564.08379,794.63141,116.23117,154.97489)
+      ]
+    }
+  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
