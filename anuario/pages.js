@@ -61,8 +61,8 @@ export const pages = [
     }
   },
   {
-    file: 'turismo-salto', title: 'Salto tiene mucho que contar: ¿estamos preparados para mostrarlo?', original: 'svg',
-    alt: 'Retrato junto al título de la columna sobre el turismo en Salto y la región.',
+    file: 'turismo-salto', title: 'Alicia Olivera · Salto tiene mucho que contar: ¿estamos preparados para mostrarlo?', original: 'svg',
+    alt: 'Alicia Olivera, guía turística, junto al título de su columna sobre el turismo en Salto y la región.',
     transcript: 'media/pages/turismo-salto.json',
     reading: {
       columns:4, top:220/sheetHeight, bottom:930.856/sheetHeight,
@@ -94,6 +94,16 @@ export const pages = [
       columns:4, top:202/sheetHeight, bottom:930.856/sheetHeight,
       margin:18.75/sheetWidth, gap:11/sheetWidth,
       photos:[photo(456.315,0,224,189),photo(18.75,202,315.9075,217)]
+    }
+  },
+  {
+    file: 'gustavo-fernandez', title: 'Lic. Gustavo Fernández · Comercio exterior', original: 'svg',
+    alt: 'Gustavo Fernández frente al micrófono en el estudio de radio. Entrevista sobre el comercio exterior y la economía uruguaya.',
+    transcript: 'media/pages/gustavo-fernandez.json',
+    reading: {
+      columns:4, top:229/sheetHeight, bottom:930.856/sheetHeight,
+      margin:18.75/sheetWidth, gap:11/sheetWidth,
+      photos:[photo(392.315,0,288,216)]
     }
   },
   // Las próximas notas se agregan antes de la contraportada.
