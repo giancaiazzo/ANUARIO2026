@@ -1,5 +1,4 @@
 // Orden de lectura. Las coordenadas de las fotografías son fracciones de la hoja.
-// La página reservada se reemplaza al recibir el material de Daymán.
 export const pages = [
   {
     "file": "01",
@@ -40,7 +39,9 @@ export const pages = [
     "transcript": "media/pages/carlos-albisu.json",
     "film": {
       "src": "media/obras-salto.mp4",
-      "photoIndex": 1
+      "photoIndex": 1,
+      "fallback": "media/respaldo/obras-salto.webp",
+      "prewarm": true
     },
     "reading": {
       "columns": 4,
@@ -91,7 +92,8 @@ export const pages = [
         "w": 1,
         "h": 1
       },
-      "overlay": "media/pages/bisio-capa.svg"
+      "overlay": "media/pages/bisio-capa.svg",
+      "fallback": "media/respaldo/bisio-obras.webp"
     }
   },
   {
@@ -338,16 +340,16 @@ export const pages = [
     "transcript": "media/pages/turismo-salto.json",
     "reading": {
       "columns": 4,
-      "top": 0.19605547569525467,
-      "bottom": 0.8295427994717363,
-      "margin": 0.10019731573959086,
-      "gap": 0.013683033304650639,
+      "top": 0.20044692778562828,
+      "bottom": 0.8481237518673582,
+      "margin": 0.09124212421889386,
+      "gap": 0.013989519950816851,
       "photos": [
         {
-          "x": 0.6531971067470463,
+          "x": 0.656628573031157,
           "y": 0.0,
-          "w": 0.26992892973719895,
-          "h": 0.18447037940417144,
+          "w": 0.27597507539338695,
+          "h": 0.1886023365982957,
           "src": "media/fotos/turismo-salto-1.jpg",
           "iw": 1063,
           "ih": 1600
@@ -359,25 +361,10 @@ export const pages = [
       "src": "media/avisos/abra.webp",
       "iw": 220,
       "ih": 220,
-      "x": 0.3310558127245371,
-      "w": 0.6689441872754629,
-      "y": 0.8494112769485904,
-      "h": 0.15058872305140963
-    },
-    "remote": {
-      "id": "1Q439m1RrpU",
-      "title": "Termas del Daymán",
-      "credit": "VTV Uruguay",
-      "year": 2025,
-      "start": 21,
-      "duration": 18,
-      "area": {
-        "x": 0,
-        "y": 0.8494112769485904,
-        "w": 0.32664609050231486,
-        "h": 0.13163349915764927
-      },
-      "linkHeight": 0.01895522389376036
+      "x": 0.0,
+      "w": 1.0,
+      "y": 0.8683665008291874,
+      "h": 0.1316334991708126
     }
   },
   {
@@ -395,34 +382,34 @@ export const pages = [
     "transcript": "media/pages/ignacio-cujo.json",
     "reading": {
       "columns": 4,
-      "top": 0.17912341188520994,
-      "bottom": 0.8295427994717363,
-      "margin": 0.10019731573959086,
-      "gap": 0.013683033304650639,
+      "top": 0.1831356022041422,
+      "bottom": 0.8481237518673582,
+      "margin": 0.09124212421889386,
+      "gap": 0.013989519950816851,
       "photos": [
         {
-          "x": 0.6892705581865799,
+          "x": 0.6935100347196741,
           "y": 0.0,
-          "w": 0.23385547829766545,
-          "h": 0.1675383155941267,
+          "w": 0.2390936137048698,
+          "h": 0.17129101101680963,
           "src": "media/fotos/ignacio-cujo-1.webp",
           "iw": 200,
           "ih": 200
         },
         {
-          "x": 0.10019731573959086,
-          "y": 0.17912341188520994,
-          "w": 0.3929611676080838,
-          "h": 0.18768301572181412,
+          "x": 0.09124212421889386,
+          "y": 0.1831356022041422,
+          "w": 0.40176311580569773,
+          "h": 0.19188693284678293,
           "src": "media/fotos/ignacio-cujo-2.webp",
           "iw": 960,
           "ih": 640
         },
         {
-          "x": 0.7101635549130867,
-          "y": 0.6589508307275306,
-          "w": 0.18963900495611066,
-          "h": 0.17059223609258156,
+          "x": 0.7148710142649386,
+          "y": 0.6737106888380475,
+          "w": 0.19388673433871337,
+          "h": 0.17441333636603037,
           "src": "media/fotos/ignacio-cujo-3.webp",
           "iw": 399,
           "ih": 501
@@ -434,25 +421,10 @@ export const pages = [
       "src": "media/avisos/biassini-rios.webp",
       "iw": 1600,
       "ih": 666,
-      "x": 0.3310558127245371,
-      "w": 0.6689441872754629,
-      "y": 0.8494112769485904,
-      "h": 0.15058872305140963
-    },
-    "remote": {
-      "id": "4WHmuFTxhGU",
-      "title": "Cujó sobre Av. Apolón",
-      "credit": "Canal 4 HD Salto",
-      "year": 2023,
-      "start": 12,
-      "duration": 16,
-      "area": {
-        "x": 0,
-        "y": 0.8494112769485904,
-        "w": 0.32664609050231486,
-        "h": 0.13163349915764927
-      },
-      "linkHeight": 0.01895522389376036
+      "x": 0.0,
+      "w": 1.0,
+      "y": 0.8683665008291874,
+      "h": 0.1316334991708126
     }
   },
   {
@@ -552,7 +524,8 @@ export const pages = [
     "film": {
       "src": "media/animal-politico.mp4",
       "prewarm": true,
-      "photoIndex": 1
+      "photoIndex": 1,
+      "fallback": "media/respaldo/animal-politico.webp"
     },
     "reading": {
       "columns": 3,
@@ -597,52 +570,52 @@ export const pages = [
     "transcript": "media/pages/pablo-bonet.json",
     "reading": {
       "columns": 4,
-      "top": 0.1746676056194087,
-      "bottom": 0.8295427994717363,
-      "margin": 0.10019731573959086,
-      "gap": 0.013683033304650639,
+      "top": 0.1785799902090143,
+      "bottom": 0.8481237518673582,
+      "margin": 0.09124212421889386,
+      "gap": 0.013989519950816851,
       "photos": [
         {
-          "x": 0.6469569594084605,
+          "x": 0.650248652457587,
           "y": 0.0,
-          "w": 0.27616902731930015,
-          "h": 0.16308250932832546,
+          "w": 0.28235494509597536,
+          "h": 0.16673539902168172,
           "src": "media/fotos/pablo-bonet-1.webp",
           "iw": 882,
           "ih": 727
         },
         {
-          "x": 0.10019731573959086,
-          "y": 0.1746676056194087,
-          "w": 0.39296114272984145,
-          "h": 0.18633402928645534,
+          "x": 0.09124212421889386,
+          "y": 0.1785799902090143,
+          "w": 0.40176309037020685,
+          "h": 0.19050773042648195,
           "src": "media/fotos/pablo-bonet-2.webp",
           "iw": 1600,
           "ih": 1059
         },
         {
-          "x": 0.10019731573959086,
-          "y": 0.6711855301024924,
-          "w": 0.39296114272984145,
-          "h": 0.1583575367176197,
+          "x": 0.09124212421889386,
+          "y": 0.6862194335869257,
+          "w": 0.40176309037020685,
+          "h": 0.16190459161715212,
           "src": "media/fotos/pablo-bonet-3.webp",
           "iw": 1600,
           "ih": 900
         },
         {
-          "x": 0.5068414917740829,
-          "y": 0.6966548741597497,
-          "w": 0.39296114272984145,
-          "h": 0.13288819266036248,
+          "x": 0.5069947345399175,
+          "y": 0.712259266194957,
+          "w": 0.40176309037020685,
+          "h": 0.1358647590091209,
           "src": "media/fotos/pablo-bonet-4.webp",
           "iw": 1305,
           "ih": 616
         },
         {
-          "x": 0.710163579791329,
-          "y": 0.5166586411199696,
-          "w": 0.1896390547125954,
-          "h": 0.17197578176133793,
+          "x": 0.7148710397004294,
+          "y": 0.5282312924907613,
+          "w": 0.19388678520969502,
+          "h": 0.1758278721129656,
           "src": "media/fotos/pablo-bonet-5.webp",
           "iw": 1264,
           "ih": 1600
@@ -654,25 +627,10 @@ export const pages = [
       "src": "media/avisos/biassini-rios.webp",
       "iw": 1600,
       "ih": 666,
-      "x": 0.3310558127245371,
-      "w": 0.6689441872754629,
-      "y": 0.8494112769485904,
-      "h": 0.15058872305140963
-    },
-    "remote": {
-      "id": "57nkwTxxnLg",
-      "title": "Gala en el Larrañaga",
-      "credit": "VTV Uruguay",
-      "year": 2025,
-      "start": 25,
-      "duration": 21,
-      "area": {
-        "x": 0,
-        "y": 0.8494112769485904,
-        "w": 0.32664609050231486,
-        "h": 0.13163349915764927
-      },
-      "linkHeight": 0.01895522389376036
+      "x": 0.0,
+      "w": 1.0,
+      "y": 0.8683665008291874,
+      "h": 0.1316334991708126
     }
   },
   {
@@ -853,6 +811,42 @@ export const pages = [
     }
   },
   {
+    "file": "mides-salto",
+    "original": "svg",
+    "title": "MIDES · Hitos de gestión",
+    "alt": "MIDES. Hitos de gestión, con el director departamental en una reunión. Doce acciones de gestión y los seis ejes del año.",
+    "transcript": "media/pages/mides-salto.json",
+    "reading": {
+      "columns": 3,
+      "top": 0.24158410410163336,
+      "bottom": 0.7176057415436632,
+      "margin": 0.09124212421889386,
+      "gap": 0.01812278720901274,
+      "photos": [
+        {
+          "x": 0.5472768577622972,
+          "y": 0.0,
+          "w": 0.385326739791265,
+          "h": 0.22914728335493417,
+          "src": "media/fotos/mides-salto-1.webp",
+          "iw": 1024,
+          "ih": 850,
+          "alt": "Director departamental del MIDES en Salto"
+        }
+      ]
+    },
+    "footer": {
+      "alt": "ABRA · Limpieza y servicios",
+      "src": "media/avisos/abra.webp",
+      "iw": 220,
+      "ih": 220,
+      "x": 0.0,
+      "w": 1.0,
+      "y": 0.8683665008291874,
+      "h": 0.1316334991708126
+    }
+  },
+  {
     "file": "hospital-y-rap-salto",
     "original": "svg",
     "title": "Mijail Pastorino · Hospital Regional y RAP",
@@ -920,8 +914,9 @@ export const pages = [
   },
   {
     "file": "dayman",
-    "title": "Daymán",
-    "alt": "Página en blanco reservada para Daymán."
+    "title": "Barraca Daymán · Daymán Home",
+    "alt": "Barraca Daymán y Daymán Home. Vista del salón de materiales y del sector de muebles e iluminación.",
+    "zoomSrc": "media/pages/dayman-hq.webp"
   },
   {
     "file": "bioestetica",
@@ -1271,26 +1266,26 @@ export const pages = [
     "transcript": "media/pages/deporte-salteno-en-el-mundo.json",
     "reading": {
       "columns": 3,
-      "top": 0.25754560216331185,
-      "bottom": 0.8295430668201123,
-      "margin": 0.10019731573959086,
-      "gap": 0.0177257476901156,
+      "top": 0.2633143733183935,
+      "bottom": 0.848124025204078,
+      "margin": 0.09124212421889386,
+      "gap": 0.01812278720901274,
       "photos": [
         {
-          "x": 0.665450325266967,
+          "x": 0.6691562517358405,
           "y": 0.0,
-          "w": 0.2576756614607936,
-          "h": 0.23081076456850438,
+          "w": 0.2634473458177218,
+          "h": 0.23598070134762605,
           "src": "media/fotos/deporte-salteno-en-el-mundo-1.webp",
           "iw": 1638,
           "ih": 2048,
           "alt": "Emilia Milich en el podio del Sudamericano de canotaje en Chile"
         },
         {
-          "x": 0.37264100041136683,
-          "y": 0.48958735450564406,
-          "w": 0.25471793698166034,
-          "h": 0.12165637942486955,
+          "x": 0.36978828261305985,
+          "y": 0.5005536353694656,
+          "w": 0.26042337118515324,
+          "h": 0.12438136407443402,
           "src": "media/fotos/deporte-salteno-en-el-mundo-2.webp",
           "iw": 1080,
           "ih": 720,
@@ -1303,25 +1298,10 @@ export const pages = [
       "src": "media/avisos/biassini-rios.webp",
       "iw": 1600,
       "ih": 666,
-      "x": 0.3310558127245371,
-      "w": 0.6689441872754629,
-      "y": 0.8494112769485904,
-      "h": 0.15058872305140963
-    },
-    "remote": {
-      "id": "d9Ne0rcTKW0",
-      "title": "Tomás Granzella",
-      "credit": "VTV Uruguay",
-      "year": 2026,
-      "start": 17,
-      "duration": 18,
-      "area": {
-        "x": 0,
-        "y": 0.8494112769485904,
-        "w": 0.32664609050231486,
-        "h": 0.13163349915764927
-      },
-      "linkHeight": 0.01895522389376036
+      "x": 0.0,
+      "w": 1.0,
+      "y": 0.8683665008291874,
+      "h": 0.1316334991708126
     }
   },
   {
@@ -1332,46 +1312,46 @@ export const pages = [
     "transcript": "media/pages/deporte-salteno-titulos-y-revelaciones.json",
     "reading": {
       "columns": 3,
-      "top": 0.28685769592548377,
-      "bottom": 0.8295430668201123,
-      "margin": 0.10019731573959086,
-      "gap": 0.0177257476901156,
+      "top": 0.293283029489591,
+      "bottom": 0.848124025204078,
+      "margin": 0.09124212421889386,
+      "gap": 0.01812278720901274,
       "photos": [
         {
-          "x": 0.07687396351575454,
-          "y": 0.12342583356269443,
-          "w": 0.25482288584710705,
-          "h": 0.13691981508127196,
+          "x": 0.06739635157545604,
+          "y": 0.12619045226504327,
+          "w": 0.260530670803176,
+          "h": 0.13998668585353663,
           "src": "media/fotos/deporte-salteno-titulos-y-revelaciones-1.webp",
           "iw": 1024,
           "ih": 768,
           "alt": "Cuerpo técnico de la selección salteña Sub-18, tricampeona del Interior"
         },
         {
-          "x": 0.3354285857186754,
-          "y": 0.12342583356269443,
-          "w": 0.14339469363968543,
-          "h": 0.13691981508127196,
+          "x": 0.3317423460015821,
+          "y": 0.12619045226504327,
+          "w": 0.14660659539810045,
+          "h": 0.13998668585353663,
           "src": "media/fotos/deporte-salteno-titulos-y-revelaciones-2.webp",
           "iw": 1262,
           "ih": 1682,
           "alt": "Bautista Fassana en su moto tras la conquista del campeonato"
         },
         {
-          "x": 0.48255501571417464,
-          "y": 0.12342583356269443,
-          "w": 0.19111717060489086,
-          "h": 0.13691981508127196,
+          "x": 0.4821642650226326,
+          "y": 0.12619045226504327,
+          "w": 0.1953980094612547,
+          "h": 0.13998668585353663,
           "src": "media/fotos/deporte-salteno-titulos-y-revelaciones-3.webp",
           "iw": 447,
           "ih": 447,
           "alt": "Mario Furtado con el cinturón de campeón uruguayo de boxeo"
         },
         {
-          "x": 0.6774039102357581,
-          "y": 0.12342583356269443,
-          "w": 0.24572207649200253,
-          "h": 0.13691981508127196,
+          "x": 0.681377585389092,
+          "y": 0.12619045226504327,
+          "w": 0.2512260121644703,
+          "h": 0.13998668585353663,
           "src": "media/fotos/deporte-salteno-titulos-y-revelaciones-4.webp",
           "iw": 648,
           "ih": 504,
@@ -1384,25 +1364,10 @@ export const pages = [
       "src": "media/avisos/abra.webp",
       "iw": 220,
       "ih": 220,
-      "x": 0.3310558127245371,
-      "w": 0.6689441872754629,
-      "y": 0.8494112769485904,
-      "h": 0.15058872305140963
-    },
-    "remote": {
-      "id": "JLIUj-yntQs",
-      "title": "Salto y Soriano · Sub-18",
-      "credit": "OFI TV",
-      "year": 2026,
-      "start": 2400,
-      "duration": 22,
-      "area": {
-        "x": 0,
-        "y": 0.8494112769485904,
-        "w": 0.32664609050231486,
-        "h": 0.13163349915764927
-      },
-      "linkHeight": 0.01895522389376036
+      "x": 0.0,
+      "w": 1.0,
+      "y": 0.8683665008291874,
+      "h": 0.1316334991708126
     }
   },
   {
@@ -1529,42 +1494,6 @@ export const pages = [
       "src": "media/avisos/felice.webp",
       "iw": 1152,
       "ih": 667,
-      "x": 0.0,
-      "w": 1.0,
-      "y": 0.8683665008291874,
-      "h": 0.1316334991708126
-    }
-  },
-  {
-    "file": "mides-salto",
-    "original": "svg",
-    "title": "MIDES · Hitos de gestión",
-    "alt": "MIDES. Hitos de gestión, con el director departamental en una reunión. Doce acciones de gestión y los seis ejes del año.",
-    "transcript": "media/pages/mides-salto.json",
-    "reading": {
-      "columns": 3,
-      "top": 0.24158410410163336,
-      "bottom": 0.7176057415436632,
-      "margin": 0.09124212421889386,
-      "gap": 0.01812278720901274,
-      "photos": [
-        {
-          "x": 0.5472768577622972,
-          "y": 0.0,
-          "w": 0.385326739791265,
-          "h": 0.22914728335493417,
-          "src": "media/fotos/mides-salto-1.webp",
-          "iw": 1024,
-          "ih": 850,
-          "alt": "Director departamental del MIDES en Salto"
-        }
-      ]
-    },
-    "footer": {
-      "alt": "ABRA · Limpieza y servicios",
-      "src": "media/avisos/abra.webp",
-      "iw": 220,
-      "ih": 220,
       "x": 0.0,
       "w": 1.0,
       "y": 0.8683665008291874,

@@ -53,10 +53,11 @@ img{display:block;-webkit-user-drag:none}
   background:linear-gradient(90deg,#00000012 0%,#fff1 .45%,#0000001c 1%,transparent 2.3%,transparent 99%,#01081824);
 }
 #page:before{content:"";position:absolute;inset:1px -2px -2px 0;box-shadow:1px 1px 0 #263345,2px 2px 0 #b1bed4aa,3px 3px 0 #081931;z-index:-1}
-.film{position:absolute;display:block;object-fit:cover;opacity:0;pointer-events:none}
+.film,.animated-backup{position:absolute;display:block;object-fit:cover;pointer-events:none;z-index:1}
+.film{opacity:0}
 .film.playing{opacity:1}
-.film-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-.film.playing + .film-overlay{display:block}
+.animated-backup{z-index:2}
+.film-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3;pointer-events:none}
 .film::-webkit-media-controls{display:none!important}
 #curl{display:none;position:absolute;pointer-events:none;z-index:5}
 #stage [hidden]{display:none}
@@ -291,13 +292,3 @@ img{display:block;-webkit-user-drag:none}
   .turn{width:30px}
   .turn svg{width:19px}
 }
-
-/* El recuadro y el aviso ocupan zonas distintas de la lámina impresa. */
-#remoteBox,#sourceLink{position:absolute;display:block;overflow:hidden}
-#remoteBox{opacity:0;pointer-events:none;z-index:1}
-#remoteBox.playing{opacity:1;pointer-events:auto}
-#filmStage{transform-origin:0 0;width:640px;height:360px}
-#filmStage iframe{border:0;width:640px;height:360px;display:block}
-#sourceLink{cursor:pointer;z-index:2}
-#sourceLink:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-#stage.turning #remoteBox,#stage.turning #sourceLink{visibility:hidden}
