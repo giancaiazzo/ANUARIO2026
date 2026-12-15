@@ -262,32 +262,6 @@ export const pages = [
       ]
     }
   },
-  {
-    file: 'opp-salto', title: 'Mijail Pastorino · OPP - Salto: obras, empleo e inversión impulsan el desarrollo departamental.', original: 'svg',
-    alt: 'Mijail Pastorino habla con un micrófono y aparece en otra foto al aire libre. Nota sobre la OPP, las obras y el empleo en Salto.',
-    transcript: 'media/pages/opp-salto.json',
-    reading: {
-      columns:2, top:289.45/sheetHeight, bottom:928.6063/sheetHeight,
-      margin:21/sheetWidth, gap:21.5/sheetWidth,
-      photos:[
-        photo(405.70592,0,274.60904,273),
-        photo(350.90748,697.30069,308.40748,231.30561)
-      ]
-    }
-  },
-  {
-    file: 'hospital-y-rap-salto', title: 'Mijail Pastorino · Hospital Regional de Salto y RAP Salto', original: 'svg',
-    alt: 'Hospital Regional de Salto y Red de Atención Primaria de Salto. La Dra. Gabriela González al micrófono y el corte de cinta en fisioterapia.',
-    transcript: 'media/pages/hospital-y-rap-salto.json',
-    reading: {
-      columns:2, top:327.59483/sheetHeight, bottom:931.6063/sheetHeight,
-      margin:21/sheetWidth, gap:21.5/sheetWidth,
-      photos:[
-        photo(0,108.5,338.65748,190.49483),
-        photo(341.65748,108.5,338.65748,190.49483)
-      ]
-    }
-  },
   // Las próximas notas se agregan antes de la contraportada.
   {
     file: 'contraportada', title: 'Contraportada', original: 'jpg',
