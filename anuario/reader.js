@@ -732,16 +732,17 @@ function layout(force=false){
   if(turn)finish(turn.commit??turn.p>.5);
   stopZoom();drag=pinch=null;pointers.clear();
   const narrow=W<741;
-  const margin=Math.min(H*.038,W*.045,46);
+  const margin=Math.min(H*.017,W*.019,24);
   const fit=(H-margin*2)*24/33.5;
   // Dejamos margen para las dos páginas laterales cuando caben enteras.
-  const limit=W>=940?Math.max(.364*W,.865*H*24/33.5):W*(narrow ? .923:.86);
-  const markHeight=Math.round(clamp(Math.min(W*.14,H*.074),24,56));
-  const markSpace=markHeight+2*clamp(H*.014,5,14);
-  const baseGap=clamp(H*.02,5,22);
+  const limit=W>=940?Math.max(.395*W,.921*H*24/33.5):W*(narrow ? .974:.931);
+  const markHeight=Math.round(clamp(Math.min(W*.125,H*.058),22,46));
+  const markSpace=markHeight+2*clamp(H*.007,4,9);
+  const baseGap=clamp(H*.009,4,12);
   const width=Math.max(1,Math.min(fit,limit,(H-markSpace-baseGap)*24/33.5));
   const w=Math.round(width),h=Math.round(w*33.5/24);
   const gap=Math.round(narrow?clamp(W*.027,9,20):clamp(w*.085,21,58));
+  stage.classList.toggle('tight',W-w<164);
   const sf=clamp((W*.456-w*.5-gap)/w,.745,.806);
   const sw=Math.round(w*sf),sh=Math.round(h*sf);
   const drop=Math.max(0,Math.round(markSpace-(H-h)/2));
