@@ -803,8 +803,8 @@ export const pages = [
   {
     "file": "mides-salto",
     "original": "svg",
-    "title": "MIDES · Hitos de gestión",
-    "alt": "MIDES. Hitos de gestión, con el director departamental en una reunión. Doce acciones de gestión y los seis ejes del año.",
+    "title": "Jorge Vaz Tourem · MIDES · Hitos de gestión",
+    "alt": "Jorge Vaz Tourem, director departamental del MIDES en Salto, presenta doce acciones de gestión y los seis ejes del año.",
     "transcript": "media/pages/mides-salto.json",
     "reading": {
       "columns": 3,
@@ -821,7 +821,7 @@ export const pages = [
           "src": "media/fotos/mides-salto-1.webp",
           "iw": 1024,
           "ih": 850,
-          "alt": "Director departamental del MIDES en Salto"
+          "alt": "Jorge Vaz Tourem, director departamental del MIDES en Salto"
         }
       ]
     },
@@ -839,7 +839,7 @@ export const pages = [
   {
     "file": "hospital-y-rap-salto",
     "original": "svg",
-    "title": "Mijail Pastorino · Hospital Regional y RAP",
+    "title": "Hospital Regional y RAP Salto",
     "alt": "Hospital Regional y RAP Salto. La Dra. Gabriela González y la inauguración del área de fisioterapia. El Dr. Roberto Varela en conferencia de prensa y el equipo de salud en la policlínica de Laureles.",
     "transcript": "media/pages/hospital-y-rap-salto.json",
     "reading": {
@@ -1031,11 +1031,11 @@ export const pages = [
     "transcript": "media/pages/todo-en-vivo.json"
   },
   {
-    "file": "sergio-bruzzone",
+    "file": "sergio-bruzzoni",
     "original": "svg",
-    "title": "Sergio Bruzzone · Desfibriladores y capacitación para ampliar la cardioprotección",
-    "alt": "Dr. Sergio Bruzzone, encargado de Salud e Higiene del Gobierno Departamental. Retrato, fachada de la clínica y colocación de un cartel de DEA.",
-    "transcript": "media/pages/sergio-bruzzone.json",
+    "title": "Sergio Bruzzoni · Desfibriladores y capacitación para ampliar la cardioprotección",
+    "alt": "Dr. Sergio Bruzzoni, encargado de Salud e Higiene del Gobierno Departamental. Retrato, fachada de la clínica y colocación de un cartel de DEA.",
+    "transcript": "media/pages/sergio-bruzzoni.json",
     "reading": {
       "columns": 3,
       "top": 0.16963287372971356,
@@ -1048,17 +1048,17 @@ export const pages = [
           "y": 0.0,
           "w": 0.36289238489727865,
           "h": 0.15807750085984204,
-          "src": "media/fotos/sergio-bruzzone-1.webp",
+          "src": "media/fotos/sergio-bruzzoni-1.webp",
           "iw": 544,
           "ih": 367,
-          "alt": "El Dr. Sergio Bruzzone ante los micrófonos"
+          "alt": "El Dr. Sergio Bruzzoni ante los micrófonos"
         },
         {
           "x": 0.03984418439149251,
           "y": 0.7551359905000081,
           "w": 0.2931694674805343,
           "h": 0.10537534028150881,
-          "src": "media/fotos/sergio-bruzzone-2.webp",
+          "src": "media/fotos/sergio-bruzzoni-2.webp",
           "iw": 600,
           "ih": 334,
           "alt": "Fachada de la clínica"
@@ -1068,7 +1068,7 @@ export const pages = [
           "y": 0.4052162632089459,
           "w": 0.2931694674805343,
           "h": 0.18929702151430572,
-          "src": "media/fotos/sergio-bruzzone-3.jpg",
+          "src": "media/fotos/sergio-bruzzoni-3.jpg",
           "iw": 447,
           "ih": 447,
           "alt": "Instalación de un cartel que señala la ubicación de un desfibrilador externo automático (DEA)"
@@ -1365,17 +1365,7 @@ export const pages = [
     "original": "svg",
     "title": "Agenda de Carnaval",
     "alt": "Calendario del Carnaval de Salto 2027. Elección de la reina, desfiles de escuelas de samba, concurso de murgas y llamadas al puerto.",
-    "transcript": "media/pages/carnaval-2027.json",
-    "footer": {
-      "alt": "Crematorio del Norte · La Salteña · Jardín de los Azahares",
-      "src": "media/avisos/la-saltena.webp",
-      "iw": 794,
-      "ih": 134,
-      "x": 0.0,
-      "w": 1.0,
-      "y": 0.8683665008291874,
-      "h": 0.1316334991708126
-    }
+    "transcript": "media/pages/carnaval-2027.json"
   },
   {
     "file": "pablo-constenla",
@@ -1498,32 +1488,22 @@ export const pages = [
     "transcript": "media/pages/marcia-sagradini.json",
     "reading": {
       "columns": 2,
-      "top": 0.31661721663447895,
-      "bottom": 0.8584313636649401,
-      "margin": 0.043065486274986575,
-      "gap": 0.03078132910894397,
+      "top": 0.3606759013272405,
+      "bottom": 0.9778858809654128,
+      "margin": 0.030868055695485896,
+      "gap": 0.031603007300618186,
       "photos": [
         {
-          "x": 0.5876604434585876,
+          "x": 0.5900004553017242,
           "y": 0.0,
-          "w": 0.399339497244782,
-          "h": 0.3004396946166589,
+          "w": 0.4099994838489615,
+          "h": 0.34224720563898736,
           "src": "media/fotos/marcia-sagradini-1.webp",
           "iw": 1338,
           "ih": 1559,
           "alt": "Psicóloga Marcia Sagradini"
         }
       ]
-    },
-    "footer": {
-      "alt": "Crematorio del Norte · La Salteña · Jardín de los Azahares",
-      "src": "media/avisos/la-saltena.webp",
-      "iw": 794,
-      "ih": 134,
-      "x": 0.0,
-      "w": 1.0,
-      "y": 0.881003316848256,
-      "h": 0.11899668315174404
     }
   },
   {

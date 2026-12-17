@@ -17,145 +17,161 @@ const travelTime=740, maxZoom=5;
 const zoomLevels=[1,1.25,1.5,2,2.5,3,4,5];
 const zoom={z:1,x:0,y:0};
 const pointers=new Map();
-const requested=new URLSearchParams(location.search).get('nota');
+// Conservar los enlaces anteriores a la corrección del apellido.
+const requested=new URLSearchParams(location.search).get('nota')?.replace(/^sergio-bruzzone$/, 'sergio-bruzzoni');
 let index=Math.max(0,pages.findIndex(p=>p.slug===requested));
 let art=$('art'), geom, turn=null, turnFrame=0, zoomFrame=0, painted=1;
 let zoomTimer=0, noticeTimer=0;
 let lastTap=null, tapTimer=0, drag=null, pinch=null, viewToken=0;
 
-// Una película por página, sin reproductores externos. Los clips se reutilizan
-// al volver a la nota y sólo se reproducen mientras la hoja está visible.
-let sheet=pages[0], film=null;
+// Un solo reproductor para el anuario. Se precargan los archivos, nunca
+// otros reproductores. El papel captura el cuadro y la ventana se cierra
+// antes de cambiar de hoja. Al finalizar el giro se abre en la nueva zona.
+let sheet=pages[0], displayed=pages[0], film=null;
+const movieBox=document.createElement('div');
+movieBox.className='film-frame';
+movieBox.setAttribute('aria-hidden','true');
+movieBox.hidden=true;
+const player=document.createElement('video');
+player.className='film';
+player.muted=player.defaultMuted=true;
+player.loop=player.playsInline=true;
+player.controls=false;
+player.preload='auto';
+player.disablePictureInPicture=true;
+player.disableRemotePlayback=true;
+for(const key of ['muted','loop','playsinline','webkit-playsinline'])player.setAttribute(key,'');
+movieBox.append(player);
+book.insertBefore(movieBox,$('curl'));
+
+let session=0, progressTimer=0, loadedClip=null, lastTime=null;
 function prepareFilm(item){
   const clip=item.film;
-  if(!clip || clip.video)return;
-  const video=clip.video=document.createElement('video');
-  video.className='film';
-  video.hidden=true;
-  video.muted=video.defaultMuted=true;
-  video.loop=true;
-  video.playsInline=true;
-  video.preload='auto';
-  video.controls=false;
-  video.disablePictureInPicture=true;
-  video.disableRemotePlayback=true;
-  for(const key of ['muted','loop','playsinline','webkit-playsinline'])video.setAttribute(key,'');
-  video.setAttribute('aria-hidden','true');
-  const {x,y,w,h}=clip.area;
-  const rect={left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'};
-  Object.assign(video.style,rect);
-  book.insertBefore(video,$('curl'));
-  let timer=0,backup=null,active=false,ready=false,stuckAt=null;
-  const visible=()=>active && film===video;
-  function showInk(on){
-    if(clip.ink)clip.ink.hidden=!on;
-  }
-  function showFrame(){
-    if(!visible()||video.paused||video.error||video.readyState<2)return;
-    if(clip.ink&&!clip.ink.naturalWidth)return;
-    if(stuckAt===video.currentTime)return;
-    stuckAt=null;
-    video.classList.add('playing');
-    if(backup)backup.hidden=true;
-    showInk(true);
-  }
-  function animate(){
-    if(!visible()||!clip.fallback)return;
-    stuckAt=video.currentTime;
-    if(!backup){
-      backup=clip.backup=new Image();
-      backup.className='animated-backup';
-      backup.draggable=false;backup.alt='';backup.hidden=true;
-      Object.assign(backup.style,rect);
-      book.insertBefore(backup,$('curl'));
-      backup.onload=()=>{if(stuckAt!==null)animate()};
-      backup.src=clip.fallback;
-    }
-    if(!backup.naturalWidth||clip.ink&&!clip.ink.naturalWidth)return;
-    video.classList.remove('playing');
-    backup.hidden=false;
-    showInk(true);
-  }
-  function checkProgress(initial=false){
-    clearTimeout(timer);
-    const last=video.currentTime;
-    timer=setTimeout(()=>{
-      if(!visible())return;
-      if(initial && !video.error && !video.paused && video.readyState>=2 && video.currentTime===last){
-        // Algunos navegadores dejan el decodificador en el primer fotograma
-        // si el archivo se precargó con la hoja oculta. Reiniciar la lectura.
-        try{video.currentTime=Math.min(last+0.04,video.duration-0.1)}catch{}
-        play();
-      }else if(video.paused||video.error||video.readyState<2||video.currentTime===last)animate();
-      else showFrame();
-      checkProgress();
-    },initial?550:1400);
-  }
-  function play(){
-    if(!visible()||!ready)return;
-    if(video.error){animate();return}
-    video.muted=true;
-    video.loop=true;
-    video.playsInline=true;
-    if(video.ended)video.currentTime=0;
-    if(video.paused){
-      try{video.play()?.then(showFrame).catch(()=>{if(visible()&&video.paused)animate()})}
-      catch{animate()}
-    }else showFrame();
-  }
-  clip.start=()=>{
-    if(!active){active=true;stuckAt=null;video.hidden=false;checkProgress(true)}
-    play();
-  };
-  clip.stop=()=>{
-    active=false;
-    clearTimeout(timer);
-    video.pause();
-    video.hidden=true;
-    video.classList.remove('playing');
-    if(backup)backup.hidden=true;
-    showInk(false);
-  };
-  for(const evt of ['playing','timeupdate','loadeddata'])video.addEventListener(evt,showFrame);
-  video.addEventListener('canplay',()=>{if(visible()&&video.paused)play()});
-  video.addEventListener('error',animate);
-  video.addEventListener('ended',()=>{if(visible()){video.currentTime=0;play()}});
+  if(!clip||clip.ready)return;
   if(clip.overlay){
     const ink=clip.ink=new Image();
     ink.className='film-overlay';ink.alt='';ink.draggable=false;ink.hidden=true;
-    ink.onload=()=>{if(backup&&video.paused)animate();else showFrame()};
-    book.insertBefore(ink,$('curl'));
+    ink.onload=()=>{if(film?.clip===clip)showFilm(clip)};
     ink.src=clip.overlay;
   }
-  function attach(source){
-    video.src=source;ready=true;
-    play();
-  }
-  if(/^https?:$/.test(location.protocol)&&typeof fetch==='function'&&typeof URL.createObjectURL==='function'){
-    // Los tres MP4 son breves. Una sola descarga evita que el servidor deba
-    // soportar solicitudes de rangos, incluso al llegar al final del bucle.
-    fetch(clip.src).then(response=>{
-      if(!response.ok)throw new Error('No se pudo leer el clip');
-      return response.blob();
+  if(/^https?:$/.test(location.protocol) && typeof fetch==='function' && typeof URL.createObjectURL==='function'){
+    // La descarga completa permite repetir el MP4 aun sin soporte de rangos.
+    clip.ready=fetch(clip.src).then(r=>{
+      if(!r.ok)throw new Error('No se pudo leer el video');
+      return r.blob();
     }).then(blob=>{
-      if(!blob.size)throw new Error('Clip vacío');
+      if(!blob.size)throw new Error('Archivo vacío');
       clip.url=URL.createObjectURL(blob.type==='video/mp4'?blob:blob.slice(0,blob.size,'video/mp4'));
-      attach(clip.url);
-    }).catch(()=>attach(clip.src));
-  }else{
-    // El HTML de escritorio funciona directamente desde la carpeta extraída.
-    attach(clip.src);
+      return clip.url;
+    }).catch(()=>clip.src);
+  }else clip.ready=Promise.resolve(clip.src);
+}
+function wantedClip(){
+  if(turn||displayed!==sheet||sheet!==pages[index]||document.hidden||
+      $('gallery').open||document.documentElement.classList.contains('intro'))return null;
+  return sheet.film || null;
+}
+function stopFilm(){
+  ++session;
+  clearTimeout(progressTimer);
+  const clip=film?.clip;
+  film=null;
+  movieBox.hidden=true;
+  player.pause();
+  player.classList.remove('playing');
+  player.clip=null;
+  lastTime=null;
+  for(const image of [clip?.ink,clip?.backup]){
+    if(image){image.hidden=true;image.remove()}
   }
+}
+function hasFrame(clip){
+  // Algunos motores notifican 'playing' mientras aún no hay un cuadro
+  // con dimensiones válidas. Mantener la lámina hasta que esté disponible.
+  return loadedClip===clip && player.currentSrc===player.src &&
+    player.readyState>=2 && player.videoWidth>0 && player.videoHeight>0;
+}
+function showFilm(clip){
+  if(!clip||film?.clip!==clip||wantedClip()!==clip)return;
+  if(clip.ink&&!clip.ink.naturalWidth)return;
+  const live=hasFrame(clip)&&!player.paused&&!player.error&&
+    (lastTime===null||player.currentTime!==lastTime);
+  const still=!live && !!clip.backup?.naturalWidth;
+  if(!live&&!still){player.classList.remove('playing');if(clip.ink)clip.ink.hidden=true;return}
+  if(live)lastTime=null;
+  // La copia animada y el MP4 son excluyentes. La capa de Bisio se
+  // conserva una sola vez, solamente mientras su imagen está en pantalla.
+  if(clip.backup)clip.backup.hidden=!still;
+  player.classList.toggle('playing',live);
+  if(clip.ink)clip.ink.hidden=false;
+}
+function useBackup(clip){
+  if(!clip||film?.clip!==clip||wantedClip()!==clip||!clip.fallback)return;
+  lastTime=player.currentTime;
+  if(!clip.backup){
+    const img=clip.backup=new Image();
+    img.className='animated-backup';img.alt='';img.draggable=false;img.hidden=true;
+    img.onload=()=>showFilm(clip);
+    img.src=clip.fallback;
+  }
+  if(!clip.backup.isConnected)movieBox.append(clip.backup);
+  showFilm(clip);
+}
+function playActive(clip,token){
+  if(token!==session||clip!==film?.clip||loadedClip!==clip||clip!==wantedClip())return;
+  if(player.error){useBackup(clip);return}
+  player.muted=true;player.loop=true;player.playsInline=true;
+  if(player.ended)player.currentTime=0;
+  if(!player.paused){showFilm(clip);return}
+  try{
+    player.play()?.then(()=>{if(token===session)showFilm(clip)})
+      .catch(()=>{if(token===session && player.paused)useBackup(clip)});
+  }catch{useBackup(clip)}
 }
 function syncFilm(){
-  const next=(!document.hidden&&!$('gallery').open&&!document.documentElement.classList.contains('intro'))?sheet.film:null;
-  if(film && film!==next?.video)film.clip.stop();
-  film=next?.video||null;
-  if(film){film.clip=next;next.start()}
+  const clip=wantedClip();
+  if(film && film.clip!==clip)stopFilm();
+  if(!clip)return;
+  if(film){if(player.paused)playActive(clip,session);return}
+  prepareFilm(sheet);
+  const token=++session;
+  const {x,y,w,h}=clip.area;
+  Object.assign(movieBox.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});
+  if(clip.ink)movieBox.append(clip.ink);
+  movieBox.hidden=false;
+  film=player;
+  player.clip=clip;
+  clip.ready.then(src=>{
+    if(token!==session||wantedClip()!==clip)return;
+    if(loadedClip!==clip||player.error){
+      loadedClip=clip;
+      player.src=src;
+      player.load();
+    }
+    playActive(clip,token);
+  });
+  let at=null;
+  function watch(){
+    if(token!==session||film?.clip!==clip||wantedClip()!==clip)return;
+    if(!hasFrame(clip)||player.error||player.paused||at===player.currentTime){
+      useBackup(clip);
+      if(!player.error && player.paused)playActive(clip,token);
+    }else showFilm(clip);
+    at=player.currentTime;
+    progressTimer=setTimeout(watch,1000);
+  }
+  progressTimer=setTimeout(watch,800);
 }
+for(const evt of ['playing','timeupdate','loadeddata','resize']){
+  player.addEventListener(evt,()=>{if(film && loadedClip===film.clip)showFilm(loadedClip)});
+}
+player.addEventListener('error',()=>{if(player.error && film?.clip===loadedClip)useBackup(loadedClip)});
+player.addEventListener('ended',()=>{
+  if(film && player.ended && film.clip===loadedClip){player.currentTime=0;playActive(loadedClip,session)}
+});
 document.addEventListener('visibilitychange',syncFilm);
 window.addEventListener('pagehide',e=>{
-  if(film){film.clip.stop();film=null}
+  stopFilm();
   if(!e.persisted)for(const {film:c} of pages)if(c?.url)URL.revokeObjectURL(c.url);
 });
 stage.addEventListener('pointerup',()=>{if(film?.paused)syncFilm()});
@@ -211,9 +227,10 @@ async function transcriptFor(item,token){
 function setPage(i){
   const item=pages[i],token=++viewToken;
   let fullDetail=false;
-  // El pliegue ya capturó el fotograma saliente. Iniciar el siguiente
-  // ahora, mientras se levanta el papel, incluso si la imagen sigue cargando.
+  // El pliegue ya capturó la hoja saliente. Desmontar su reproductor
+  // antes de enseñar la nueva lámina, aunque esta siga descargándose.
   prepareFilm(item);
+  displayed=null;
   sheet=item;
   syncFilm();
   transcriptFor(item,token);
@@ -226,6 +243,11 @@ function setPage(i){
       art.removeAttribute('id');
       page.replaceChildren(img);
       art=img;
+    }
+    // El poster de baja resolución solo cubre la espera, no inicia el clip.
+    if(img===next || fullDetail){
+      displayed=item;
+      syncFilm();
     }
   }
   const small=thumbs.children[i].firstChild;
@@ -401,12 +423,12 @@ function begin(i,dir,corner=1){
   const img=prepare(index);
   // El plano en movimiento se prepara antes de levantar la hoja.
   const face=img.complete&&img.naturalWidth?img:art;
-  if(!face.complete||!face.naturalWidth)return false;
+  if(!face.complete||!face.naturalWidth||(face===art&&displayed!==pages[index]))return false;
   stopZoom();paintZoom({z:1,x:0,y:0},true);
   turn={i,dir,p:0};
   const clip=sheet.film;
   const moving=film?.classList.contains('playing') && film.readyState>=2 ? film :
-    clip?.backup && !clip.backup.hidden && clip.backup.naturalWidth ? clip.backup : null;
+    film && clip?.backup && !clip.backup.hidden && clip.backup.naturalWidth ? clip.backup : null;
   fold.start(face,geom,dir,corner,moving && {video:moving,area:clip.area,overlay:clip.ink});
   fold.draw(0);
   stage.classList.add('turning');
